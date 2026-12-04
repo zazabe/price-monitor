@@ -1,0 +1,4 @@
+.venv/
+signal-cli-config/
+__pycache__/
+*.pyc

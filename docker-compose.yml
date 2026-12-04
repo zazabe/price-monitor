@@ -1,0 +1,11 @@
+services:
+  signal-cli-rest-api:
+    image: docker.io/bbernhard/signal-cli-rest-api:0.98
+    container_name: signal-cli-rest-api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./signal-cli-config:/home/.local/share/signal-cli
+    environment:
+      - MODE=json-rpc

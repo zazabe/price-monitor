@@ -1,0 +1,16 @@
+[monitor]
+symbol = "BTCUSD"
+# Supported hosts: stream.binance.com, ws-feed.exchange.coinbase.com, ws.kraken.com
+exchanges = [
+  { url = "wss://stream.binance.com:9443/ws/btcusdt@trade", symbol = "BTCUSDT" },
+  { url = "wss://ws-feed.exchange.coinbase.com", symbol = "BTC-USD" },
+  { url = "wss://ws.kraken.com", symbol = "XBT/USD" },
+]
+thresholds = { positive = [100000, 95000], negative = [80000, 75000] }
+
+[signal]
+url = "http://localhost:8080"
+# Your registered Signal number (sender)
+number = "+10000000000"
+# Recipients: phone numbers and/or group IDs (group.xxx)
+recipients = ["+10000000001"]

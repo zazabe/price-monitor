@@ -1,0 +1,7 @@
+.venv/
+signal-cli-config/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+docker-compose.yml
