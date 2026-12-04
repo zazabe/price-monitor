@@ -33,6 +33,7 @@ class Config:
     exchanges: list[Exchange]
     positive: list[float]
     negative: list[float]
+    hysteresis: float
     signal_url: str
     signal_number: str
     signal_recipients: list[str]
@@ -42,7 +43,7 @@ class Config:
 class State:
     prices: dict[str, float] = field(default_factory=dict)
     primed: bool = False
-    # thresholds already fired (re-arm when price moves back across)
+    # thresholds already fired (re-arm after price clears the hysteresis band)
     fired_pos: set[float] = field(default_factory=set)
     fired_neg: set[float] = field(default_factory=set)
 
@@ -61,11 +62,16 @@ def load_config(path: Path) -> Config:
     if not exchanges:
         raise SystemExit("config: monitor.exchanges must not be empty")
 
+    hysteresis = float(thresholds.get("hysteresis", 100))
+    if hysteresis < 0:
+        raise SystemExit("config: thresholds.hysteresis must be >= 0")
+
     return Config(
         symbol=str(mon["symbol"]),
         exchanges=exchanges,
         positive=sorted(float(x) for x in thresholds.get("positive", [])),
         negative=sorted((float(x) for x in thresholds.get("negative", [])), reverse=True),
+        hysteresis=hysteresis,
         signal_url=sig["url"].rstrip("/"),
         signal_number=sig["number"],
         signal_recipients=list(sig["recipients"]),
@@ -127,7 +133,7 @@ async def check_thresholds(cfg: Config, state: State) -> None:
                 f"median={price:,.2f}\n"
                 + "\n".join(f"  {k}: {v:,.2f}" for k, v in sorted(state.prices.items())),
             )
-        elif price < level and level in state.fired_pos:
+        elif price < level - cfg.hysteresis and level in state.fired_pos:
             state.fired_pos.discard(level)
 
     for level in cfg.negative:
@@ -139,7 +145,7 @@ async def check_thresholds(cfg: Config, state: State) -> None:
                 f"median={price:,.2f}\n"
                 + "\n".join(f"  {k}: {v:,.2f}" for k, v in sorted(state.prices.items())),
             )
-        elif price > level and level in state.fired_neg:
+        elif price > level + cfg.hysteresis and level in state.fired_neg:
             state.fired_neg.discard(level)
 
 

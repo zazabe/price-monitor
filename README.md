@@ -16,7 +16,7 @@ exchanges = [
   { url = "wss://ws-feed.exchange.coinbase.com", symbol = "BTC-USD" },
   { url = "wss://ws.kraken.com", symbol = "XBT/USD" },
 ]
-thresholds = { positive = [100000, 95000], negative = [80000, 75000] }
+thresholds = { positive = [100000, 95000], negative = [80000, 75000], hysteresis = 100 }
 
 [signal]
 url = "http://localhost:8080"
@@ -26,7 +26,7 @@ recipients = ["+10000000001"]    # phones and/or group.xxx IDs
 
 - **positive** — alert when median price crosses *above* a level  
 - **negative** — alert when median price crosses *below* a level  
-- Thresholds re-arm after price moves back across the level  
+- **hysteresis** — dollars the price must move back past the level before that threshold can fire again (default `100`)  
 - Supported WS hosts: Binance, Coinbase, Kraken (detected from the URL)
 
 ## Signal API

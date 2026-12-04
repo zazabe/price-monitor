@@ -6,7 +6,7 @@ exchanges = [
   { url = "wss://ws-feed.exchange.coinbase.com", symbol = "BTC-USD" },
   { url = "wss://ws.kraken.com", symbol = "XBT/USD" },
 ]
-thresholds = { positive = [100000, 95000], negative = [80000, 75000] }
+thresholds = { positive = [100000, 95000], negative = [80000, 75000], hysteresis = 100 }
 
 [signal]
 url = "http://localhost:8080"
