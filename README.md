@@ -73,4 +73,4 @@ ghcr.io/<owner>/<repo>:latest
 
 ## CI
 
-`.github/workflows/btc-monitor.yml` builds the image on PRs and pushes to GHCR on pushes to `main`.
+On every push to `main` (and `workflow_dispatch`), the action builds the image and pushes it to GHCR as `ghcr.io/<owner>/<repo>` (`latest`, branch, and short SHA tags).
