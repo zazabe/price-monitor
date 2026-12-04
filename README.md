@@ -68,7 +68,7 @@ docker run --rm \
 Or pull the image built by CI (on `main`):
 
 ```text
-ghcr.io/<owner>/<repo>/btc-monitor:latest
+ghcr.io/<owner>/<repo>:latest
 ```
 
 ## CI

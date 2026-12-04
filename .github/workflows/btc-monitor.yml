@@ -3,17 +3,11 @@ name: btc-monitor
 on:
   push:
     branches: [main]
-    paths:
-      - "btc-monitor/**"
-      - ".github/workflows/btc-monitor.yml"
   pull_request:
-    paths:
-      - "btc-monitor/**"
-      - ".github/workflows/btc-monitor.yml"
   workflow_dispatch:
 
 env:
-  IMAGE: ghcr.io/${{ github.repository }}/btc-monitor
+  IMAGE: ghcr.io/${{ github.repository }}
 
 jobs:
   build:
@@ -50,8 +44,8 @@ jobs:
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
-          context: ./btc-monitor
-          file: ./btc-monitor/Dockerfile
+          context: .
+          file: ./Dockerfile
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
